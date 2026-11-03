@@ -1,0 +1,24 @@
+# RabbitMQ za razmenu poruka.
+# Pokretanje (iz ovog foldera):     docker compose up -d
+# Zaustavljanje:                     docker compose stop
+# Brisanje kontejnera:               docker compose down      (poruke i redovi ostaju u volume-u)
+# Brisanje i svih podataka:          docker compose down -v
+# Isti fajl je u Osnovni_primeri i uz svaki zadatak. Zbog name, container_name i imena volume-a
+# to je uvek isti server, bez obzira iz kog foldera je pokrenut.
+name: rabbitmq
+
+services:
+  rabbitmq:
+    image: rabbitmq:4.3-management   # "-management" = sa uključenom web konzolom
+    container_name: rabbitmq
+    hostname: rabbitmq               # RabbitMQ čuva podatke po imenu računara; fiksno ime = podaci ostaju posle ponovnog pravljenja kontejnera
+    ports:
+      - "5672:5672"                  # AMQP – na ovaj port se kače programi (pika)
+      - "15672:15672"                # web konzola: http://localhost:15672 (guest / guest)
+    volumes:
+      - rabbitmq-podaci:/var/lib/rabbitmq   # durable redovi i poruke preživljavaju gašenje kontejnera
+    restart: unless-stopped
+
+volumes:
+  rabbitmq-podaci:
+    name: rabbitmq-podaci
