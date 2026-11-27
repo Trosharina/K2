@@ -7,7 +7,7 @@ conn = pika.BlockingConnection(pika.ConnectionParameters('localhost'))
 channel = conn.channel()
 channel.exchange_declare(exchange='announcements', exchange_type='fanout', durable=True)
 queue_name = "Temporary group"
-channel.queue_declare(queue=queue_name, durable=True) #bukvalno jedina razlika u odnosu na temp_subscriber
+channel.queue_declare(queue=queue_name, durable=True, auto_delete=True) #bukvalno jedina razlika u odnosu na temp_subscriber
 channel.queue_bind(queue=queue_name, exchange='announcements')
 print('My queue:', queue_name)
 
